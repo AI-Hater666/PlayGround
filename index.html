@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111a27" />
+  <title>SeeD: Gardenbound</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SeeD Gardenbound home"><span class="brand-mark">✦</span><span>SEE<span class="gold">D</span><small> GARDENBOUND</small></span></a>
+      <div class="top-meta"><span class="season-dot"></span><span>GALBADIA CONTINENT</span><i></i><span id="clock-label">DAY 01 · 08:00</span></div>
+      <div class="top-actions"><button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫</button><button class="icon-button" id="help-button" aria-label="Controls">?</button></div>
+    </header>
+    <section class="layout">
+      <aside class="left-rail">
+        <div class="pilot-card"><div class="portrait" id="portrait">S</div><div><div class="pilot-name" id="pilot-name">SQUALL</div><div class="pilot-rank"><span class="rank-diamond">◆</span> SEE<span class="gold">D</span> CANDIDATE</div></div><button class="mini-edit" id="edit-name" title="Change name">✎</button></div>
+        <div class="garden-chip"><span class="chip-icon">⌂</span><div><small>HOME GARDEN</small><strong id="home-garden">BALAMB</strong></div><span class="live-dot"></span></div>
+        <div class="rail-label">FIELD JOURNAL <span>01</span></div>
+        <nav class="rail-nav"><button class="nav-item active" data-view="journal"><span>▤</span>Quest journal <b id="active-count">0</b></button><button class="nav-item" data-view="map"><span>⌖</span>World map</button><button class="nav-item" data-view="junction"><span>◈</span>Junction <em>NEW</em></button></nav>
+        <div class="rail-spacer"></div>
+        <div class="seed-box"><div class="seed-level"><span>SEE<span class="gold">D</span> RANK</span><strong id="seed-rank">04</strong></div><div class="xp-track"><span id="xp-bar"></span></div><small><span id="xp-value">0</span> / <span id="xp-next">100</span> AP TO NEXT RANK</small></div>
+        <button class="rail-footer" id="reset-game"><span>↻</span> New expedition</button>
+      </aside>
+      <section class="main-stage">
+        <div class="stage-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span id="region-type">FIELD OPERATION</span></div><h1 id="region-title">Whispering Woods</h1><p id="region-subtitle">The forest breathes with old magic.</p></div><div class="heading-right"><div class="weather"><span id="weather-icon">☀</span><span><small>WEATHER</small><strong id="weather-label">CLEAR SKIES</strong></span></div><button class="map-pill" id="travel-button">⌖ <span>TRAVEL</span><kbd>M</kbd></button></div></div>
+        <div class="scene-wrap"><canvas id="scene" aria-label="Exploration scene"></canvas><div class="scene-vignette"></div><div class="scene-topline"><span class="location-tag"><span class="tiny-pin">●</span><span id="location-label">WHISPERING WOODS</span></span><span class="party-tag"><span class="party-avatars"><i>S</i><i>Q</i><i>Z</i></span> <span>FIELD PARTY</span></span></div><div class="touch-controls" aria-label="Touch movement controls"><button data-key="ArrowUp" aria-label="Move up">▲</button><button data-key="ArrowLeft" aria-label="Move left">◀</button><button data-key="ArrowDown" aria-label="Move down">▼</button><button data-key="ArrowRight" aria-label="Move right">▶</button></div><div class="scene-bottomline"><div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><i></i><kbd>E</kbd><span>INTERACT</span></div><div class="area-progress"><span id="nearby-label">QUIET AREA</span><span class="pulse-dot"></span></div></div><div class="toast" id="toast" aria-live="polite"></div></div>
+        <div class="stage-foot"><div class="objective"><span class="objective-symbol">✦</span><span><small>CURRENT DIRECTIVE</small><strong id="directive">Explore the area and look for a Garden terminal.</strong></span></div><button id="interact-button" class="interact-button">E &nbsp; INTERACT</button></div>
+      </section>
+      <aside class="right-panel" id="right-panel"><div class="panel-heading"><div><div class="eyebrow">FIELD NOTES</div><h2>Quest journal</h2></div><button class="panel-more" id="quest-board-shortcut" title="Open Garden board">···</button></div><div class="journal-summary"><div class="summary-count"><strong id="journal-count">00</strong><span>ACTIVE<br>MISSIONS</span></div><div class="summary-divider"></div><div class="summary-count"><strong id="complete-count">00</strong><span>READY TO<br>TURN IN</span></div></div><div id="quest-list" class="quest-list"></div><div class="empty-journal" id="empty-journal"><div class="empty-star">✧</div><strong>No active missions</strong><p>Visit any Garden's mission terminal to choose your next assignment.</p><button id="empty-board-button">OPEN WORLD MAP <span>↗</span></button></div><div class="panel-bottom"><div class="gil-badge"><span>◉</span><strong id="gil-count">240</strong><small>GIL</small></div><div class="inventory-badge"><span>▦</span><strong id="item-count">3</strong><small>ITEMS</small></div></div></aside>
+    </section>
+    <footer class="bottom-bar"><span>© 1999 GARDEN NETWORK</span><span class="footer-center">A NEW ERA OF SEE<span class="gold">D</span> BEGINS WITH YOU</span><span id="save-state">● &nbsp;PROGRESS SAVED</span></footer>
+  </main>
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
